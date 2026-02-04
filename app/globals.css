@@ -1,26 +1,183 @@
 @import "tailwindcss";
 
+/* ---------------- Root Theme Tokens ---------------- */
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* HUD / Space Accent Colors */
+  --accent-cyan: #22d3ee;
+  --accent-indigo: #6366f1;
+  --hud-glow: rgba(34, 211, 238, 0.35);
 }
 
-@theme inline {
+/* Dark mode via .dark class (Tailwind standard) */
+.dark {
+  --background: #05070d;
+  --foreground: #e5e7eb;
+}
+
+/* ---------------- Tailwind Theme Mapping ---------------- */
+
+inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ---------------- Base Styles ---------------- */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans);
+  overflow-x: hidden;
+}
+
+/* ============================= */
+/* 🚀 SPACE / COCKPIT EFFECTS */
+/* ============================= */
+
+/* Subtle glass panel look */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* HUD glowing borders */
+.hud-glow {
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, 0.25),
+    inset 0 0 20px rgba(34, 211, 238, 0.12);
+}
+
+/* ============================= */
+/* 🔄 ANIMATIONS */
+/* ============================= */
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 25px var(--hud-glow);
+  }
+  50% {
+    box-shadow: 0 0 55px rgba(99, 102, 241, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 25px var(--hud-glow);
+  }
+}
+
+/* ============================= */
+/* 🎛 UTILITY CLASSES */
+/* ============================= */
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 16s linear infinite;
+}
+
+.animate-scan {
+  animation: scanLine 3.8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* ============================= */
+/* 🧭 HUD CORNERS */
+/* ============================= */
+
+.hud-corner {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.hud-corner.top-left {
+  top: 1rem;
+  left: 1rem;
+  border-left: 1px solid;
+  border-top: 1px solid;
+}
+
+.hud-corner.top-right {
+  top: 1rem;
+  right: 1rem;
+  border-right: 1px solid;
+  border-top: 1px solid;
+}
+
+.hud-corner.bottom-left {
+  bottom: 1rem;
+  left: 1rem;
+  border-left: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.hud-corner.bottom-right {
+  bottom: 1rem;
+  right: 1rem;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+/* ============================= */
+/* 🌌 STAR NOISE OVERLAY */
+/* ============================= */
+
+.star-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background:
+    radial-gradient(circle at 20% 30%, #ffffff12, transparent 35%),
+    radial-gradient(circle at 80% 40%, #ffffff10, transparent 40%),
+    radial-gradient(circle at 50% 80%, #ffffff08, transparent 45%);
+  z-index: -1;
+}
+
+html {
+  scroll-behavior: smooth;
 }
